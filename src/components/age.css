@@ -1,0 +1,128 @@
+/* 🌟 Container - Full Window */
+.age-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* Full height */
+    width: 100vw;
+    /* Full width */
+    background: linear-gradient(135deg, #6dd5fa, #2980b9);
+    font-family: Arial, sans-serif;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* 🌟 Title */
+.age-container h2 {
+    margin-bottom: 20px;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.age-container h2:hover {
+    transform: scale(1.05);
+    color: #ffeb3b;
+}
+
+/* 🌟 Input Groups */
+.input-group {
+    margin: 15px 0;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    width: 300px;
+    max-width: 100%;
+}
+
+.input-group label {
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.input-group input {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.input-group input:hover {
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+    transform: scale(1.02);
+}
+
+/* 🌟 Button */
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #ff9800;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background: #e68900;
+    transform: scale(1.05);
+}
+
+/* 🌟 Result */
+.result {
+    margin-top: 25px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 12px 18px;
+    border-radius: 12px;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.result:hover {
+    transform: scale(1.05);
+    background: rgba(82, 92, 91, 0.5);
+    color: rgb(113, 238, 113)
+}
+
+/* 🌟 Responsive Media Queries */
+@media (max-width: 768px) {
+    .age-container h2 {
+        font-size: 2rem;
+    }
+
+    .input-group {
+        width: 90%;
+    }
+
+    button {
+        width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    .age-container h2 {
+        font-size: 1.6rem;
+    }
+
+    .input-group {
+        width: 100%;
+    }
+
+    .result {
+        font-size: 1.1rem;
+        padding: 10px;
+        color: green;
+    }
+
+}

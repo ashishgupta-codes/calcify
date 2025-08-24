@@ -1,0 +1,241 @@
+/* Simple.css - interactive & responsive calculator styles */
+
+/* Root container styling */
+.calc-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+
+/* Paper card */
+.calc-paper {
+    width: 100%;
+    max-width: 780px;
+    background: linear-gradient(180deg, #ffffffcc 0%, #f7f9ffcc 100%);
+    backdrop-filter: blur(6px);
+    transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.calc-paper:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(13, 5, 225, 0.66);
+}
+
+/* Display area */
+.display-area {
+    padding: 18px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #f0f4ff, #ffffff);
+    box-shadow: inset 0 -1px 0 rgba(161, 97, 97, 0.03);
+    margin-bottom: 16px;
+}
+
+.display-area .expr {
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    font-size: 1rem;
+    color: #6b7280;
+    min-height: 20px;
+    word-break: break-all;
+    opacity: 0.95;
+}
+
+.display-area .result {
+    font-family: 'SF Pro Display', Inter, system-ui, -apple-system, "Segoe UI";
+    font-weight: 700;
+    font-size: 2rem;
+    margin-top: 8px;
+    letter-spacing: 0.6px;
+}
+
+/* Buttons wrapper & grid (fallback grid for very small screens) */
+.buttons-wrapper {
+    margin-top: 6px;
+    margin-bottom: 10px;
+}
+
+/* Target MUI grid items & buttons */
+.calc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* For larger screens show smaller button width (6 columns look) */
+@media (min-width: 900px) {
+    .calc-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+/* Button base style */
+.calc-btn {
+    padding: 14px 10px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
+    border: 1px solid rgba(15, 23, 42, 0.06) !important;
+    min-height: 52px;
+}
+
+/* Hover/active micro-interactions */
+.calc-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.calc-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 12px rgba(15, 23, 42, 0.06);
+    filter: brightness(0.98);
+}
+
+/* Equals button — standout style */
+.calc-btn.equals {
+    background: linear-gradient(90deg, #2b6ef6, #4f46e5);
+    color: white !important;
+    border: none !important;
+    box-shadow: 0 10px 28px rgba(79, 70, 229, 0.18);
+}
+
+.calc-btn.equals:hover {
+    transform: translateY(-4px) scale(1.02);
+}
+
+/* Controls (Clear/Delete) */
+.controls {
+    margin-top: 14px;
+}
+
+.control-btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* Tokens */
+.tokens-wrap .tokens {
+    margin-top: 6px;
+}
+
+.token-pill {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #eef2ff, #f8fafc);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid rgba(99, 102, 241, 0.06);
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.04);
+}
+
+/* History */
+.history-wrap {
+    margin-top: 12px;
+    max-height: 160px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.history-list .history-item {
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+/* scrollbar styling for history (WebKit) */
+.history-wrap::-webkit-scrollbar {
+    width: 8px;
+}
+
+.history-wrap::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.history-wrap::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #c7d2fe, #a5b4fc);
+    border-radius: 999px;
+}
+
+/* Mobile / small screens adjustments */
+@media (max-width: 599px) {
+    .calc-paper {
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .display-area .result {
+        font-size: 1.6rem;
+    }
+
+    .calc-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+
+    .calc-btn {
+        padding: 12px 6px;
+        min-height: 46px;
+        font-size: 1rem;
+    }
+
+    .token-pill {
+        font-size: 0.82rem;
+        padding: 5px 8px;
+    }
+
+    .history-wrap {
+        max-height: 120px;
+    }
+}
+
+/* Tablet tweaks */
+@media (min-width: 600px) and (max-width: 899px) {
+    .calc-paper {
+        padding: 20px;
+    }
+
+    .display-area .result {
+        font-size: 1.9rem;
+    }
+
+    .calc-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+/* Accessibility: focus visible */
+.calc-btn:focus-visible,
+.control-btn:focus-visible {
+    outline: 3px solid rgba(66, 153, 225, 0.18);
+    outline-offset: 3px;
+}
+
+/* Dark-mode friendly (if user prefers dark) */
+@media (prefers-color-scheme: dark) {
+    .calc-paper {
+        background: linear-gradient(180deg, rgba(10, 11, 20, 0.6), rgba(12, 13, 20, 0.65));
+        color: #e6eef8;
+    }
+
+    .display-area {
+        background: linear-gradient(90deg, rgba(8, 9, 14, 0.4), rgba(12, 13, 20, 0.35));
+        box-shadow: none;
+    }
+
+    .calc-btn {
+        background: rgba(255, 255, 255, 0.02);
+        color: #e6eef8 !important;
+        border: 1px solid rgba(255, 255, 255, 0.04) !important;
+    }
+
+    .calc-btn.equals {
+        box-shadow: 0 10px 32px rgba(79, 70, 229, 0.12);
+    }
+
+    .token-pill {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+}

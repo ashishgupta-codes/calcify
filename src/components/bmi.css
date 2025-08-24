@@ -1,0 +1,209 @@
+/* 🌟 Full Page Background */
+.bmi-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 🌟 Card Styling */
+.bmi-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 35px 28px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.bmi-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+/* 🌟 Title */
+.bmi-title {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #333;
+    font-weight: bold;
+    letter-spacing: 1px;
+    animation: slideDown 0.8s ease-out;
+}
+
+/* 🌟 Inputs & Dropdown */
+.bmi-input,
+select.bmi-input {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px 14px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    outline: none;
+    transition: all 0.3s ease;
+    background: #fff;
+}
+
+.bmi-input:focus,
+select.bmi-input:focus {
+    border-color: #2575fc;
+    box-shadow: 0 0 10px rgba(37, 117, 252, 0.5);
+    transform: scale(1.02);
+}
+
+/* 🌟 Button */
+.bmi-button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px 0;
+    font-size: 17px;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: linear-gradient(to right, #ff416c, #ff4b2b);
+    color: white;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Button Hover Ripple Effect */
+.bmi-button::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.5s ease, height 0.5s ease;
+}
+
+.bmi-button:hover::after {
+    width: 300%;
+    height: 300%;
+}
+
+.bmi-button:hover {
+    background: linear-gradient(to right, #ff4b2b, #ff416c);
+    transform: scale(1.05);
+}
+
+/* 🌟 Result Categories */
+.very-good {
+    color: green;
+    font-weight: bold;
+    animation: pulse 1s infinite;
+}
+
+.good {
+    color: goldenrod;
+    font-weight: bold;
+    animation: pulse 1.2s infinite;
+}
+
+.bad {
+    color: orange;
+    font-weight: bold;
+    animation: pulse 1.4s infinite;
+}
+
+.worst {
+    color: red;
+    font-weight: bold;
+    animation: pulse 1.6s infinite;
+}
+
+/* 🌟 Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* 🌟 Responsive */
+@media (max-width: 768px) {
+    .bmi-card {
+        max-width: 90%;
+        padding: 28px 22px;
+    }
+
+    .bmi-title {
+        font-size: 24px;
+    }
+
+    .bmi-button {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .bmi-card {
+        max-width: 95%;
+        padding: 22px 18px;
+    }
+
+    .bmi-title {
+        font-size: 22px;
+    }
+
+    .bmi-input,
+    select.bmi-input {
+        font-size: 15px;
+        padding: 10px 12px;
+    }
+
+    .bmi-button {
+        font-size: 15px;
+        padding: 12px 0;
+    }
+}
